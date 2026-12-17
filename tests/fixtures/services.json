@@ -1,0 +1,60 @@
+{
+  "services": [
+    {
+      "key": "neuronium",
+      "name": "Neuronium OS",
+      "short": "Интеллектуальное ядро экосистемы",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "media",
+      "name": "Dataist Media Tower",
+      "short": "Статьи, новости, кейсы, видео и эфиры",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "genesys",
+      "name": "Студия новых бизнесов",
+      "short": "Маршрут запуска: идея → продукт → здание",
+      "status": "live",
+      "url": "/svc/genesys/"
+    },
+    {
+      "key": "academy",
+      "name": "Dataist AI Academy",
+      "short": "Обучение, практика, курсы и навыки",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "laboratory",
+      "name": "Dataist AI Laboratory",
+      "short": "Данные, модели и исследования",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "landao",
+      "name": "Landao Metaverse Portal",
+      "short": "Нетворкинг, команда и личные пространства",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "platform",
+      "name": "AI-First Human Intelligence Platform",
+      "short": "Работа компаний, агенты, операторы, HR и найм",
+      "status": "not_connected",
+      "url": ""
+    },
+    {
+      "key": "robotics",
+      "name": "Robotics Intelligence Systems",
+      "short": "Роботы и их операторы",
+      "status": "coming_soon",
+      "url": ""
+    }
+  ]
+}

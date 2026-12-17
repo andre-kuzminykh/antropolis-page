@@ -1,0 +1,45 @@
+/* Токены оформления лендинга — копия нужной части web/css/tokens.css города Antropolis (NFR-FE8, US-LOOK7):
+   белые спокойные поверхности, тонкие линии вместо теней, один голубой акцент, системный шрифт, кнопки-«пилюли».
+   Меняйте значения в обоих репозиториях одинаково: лендинг и город — одна система. */
+:root {
+  /* знак Antropolis — голубой квадрат с белой аркой */
+  --brand: #5EB8FF;
+  /* акцент и текст */
+  --accent: #2F8CFF;
+  --accent-press: #1F6FE0;                      /* голубая кнопка с белым текстом: контраст ≥ 4.5:1 */
+  --accent-tint: #EAF3FF;
+  --accent-ink: #1859C4;                        /* голубой для мелкого текста и наведения на голубую кнопку: контраст ≥ 4.5:1 */
+  --heading: #0F172A;
+  --text: #1E293B;
+  --text-muted: #475569;
+  --text-faint: #94A3B8;
+  /* поверхности и линии */
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --hover: rgba(15, 23, 42, 0.05);
+  /* смысловые */
+  --ok: #1E9E5A;
+  --ok-tint: #E8F6EE;
+  --warn: #B26A00;
+  --warn-tint: #FFF4E5;
+  --on-accent: #FFFFFF;
+  /* сцена города */
+  --sky-bottom: #E3F2FF;
+  --holo: #7FE8FF;
+  /* бренды экосистемы и роли */
+  --genesys: #39D353;
+  --role-ceo: #FF9F1C;                          /* Хаслер */
+  --role-caio: #7C4DFF;                         /* Хипстер */
+  --role-cto: #2F8CFF;                          /* Хакер */
+  /* размеры */
+  --radius-sm: 10px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --pill: 999px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

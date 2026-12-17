@@ -1,0 +1,32 @@
+{
+  "totals": {
+    "demo": {
+      "companies": 8,
+      "construction": 1,
+      "products": 13,
+      "revenue_30d": [
+        {
+          "currency": "USD",
+          "minor": 7013400
+        }
+      ],
+      "revenue_all": [
+        {
+          "currency": "USD",
+          "minor": 27196300
+        }
+      ],
+      "users_label": "Сумма пользователей продуктов",
+      "users_sum": 78710
+    },
+    "real": {
+      "companies": 0,
+      "construction": 0,
+      "products": 0,
+      "revenue_30d": null,
+      "revenue_all": null,
+      "users_label": "Сумма пользователей продуктов",
+      "users_sum": null
+    }
+  }
+}

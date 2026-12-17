@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru" data-screen="landing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antropolis — открытый город компаний и их реальных результатов</title>
+  <meta name="description" content="Компании — парящие острова, продукты — здания, а реальные пользователи и выручка из подключённых источников видны всем и оживляют город.">
+  <meta property="og:title" content="Antropolis — открытый город компаний">
+  <meta property="og:description" content="Компании — острова, продукты — здания. Пользователи и выручка — только из подключённых источников.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Адрес города: https://домен-города без «/» в конце. Пусто — лендинг открыт на том же домене, что и город.
+       Ссылки, цифры, статусы сервисов и события берутся с этого адреса (README → «Адрес города»). -->
+  <meta name="antropolis-city" content="">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="preload" as="image" href="assets/img/city.webp" type="image/webp">
+  <noscript><style>.live, .nav-toggle { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap head-row">
+      <a class="logo" href="#top" aria-label="Antropolis — в начало страницы">
+        <img src="assets/logo.svg" width="32" height="32" alt="">
+        <span>Antropolis</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Разделы">
+        <ul>
+          <li><a href="#how">Как это работает</a></li>
+          <li><a href="#roles">Для кого</a></li>
+          <li><a href="#trust">Честные цифры</a></li>
+          <li><a href="#services">Сервисы</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="/good/" data-city-path="/good/" data-cta="good" data-place="menu">Добрые дела</a></li>
+          <li class="nav-cta"><a class="btn primary" href="/" data-city-path="/" data-cta="city" data-place="menu">Открыть город</a></li>
+        </ul>
+      </nav>
+      <div class="head-actions">
+        <a class="btn primary head-cta" href="/" data-city-path="/" data-cta="city" data-place="header">Открыть город</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-expanded="false" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bar1" d="M4 8h16"/><path class="bar2" d="M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="wrap hero-text">
+        <p class="eyebrow">Открытый браузерный город</p>
+        <h1 id="heroTitle">Компании и их реальные результаты&nbsp;— в&nbsp;одном живом городе</h1>
+        <p class="lead">Компания — парящий остров, продукт — здание. Пользователи и выручка приходят только из подключённых источников и видны всем.</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="/" data-city-path="/" data-cta="city" data-place="hero">Открыть город<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg></a>
+          <a class="btn lg" href="/create" data-city-path="/create" data-cta="create" data-place="hero">Создать свой остров</a>
+        </div>
+        <p class="hero-note">Без регистрации&ensp;·&ensp;в браузере&ensp;·&ensp;телефон и компьютер</p>
+      </div>
+
+      <div class="wrap">
+        <div class="stats live" id="cityStats" aria-live="polite" data-mode="loading">
+          <p class="stats-cap">Сейчас в городе</p>
+          <dl class="stats-list">
+            <div class="stat" data-stat="islands"><dt>острова</dt><dd>…</dd></div>
+            <div class="stat" data-stat="buildings"><dt>здания продуктов</dt><dd>…</dd></div>
+            <div class="stat" data-stat="users"><dt>пользователей продуктов</dt><dd>…</dd></div>
+            <div class="stat" data-stat="revenue"><dt>выручка за 30 дней</dt><dd>…</dd></div>
+          </dl>
+          <p class="stats-note">Цифры приходят только из подключённых источников компаний.</p>
+        </div>
+      </div>
+
+      <div class="wrap wide">
+        <figure class="shot hero-shot">
+          <div class="window">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Antropolis · город</span></div>
+            <img src="assets/img/city.webp" width="2400" height="1400" alt="Город Antropolis: в центре — остров хаба с сервисами экосистемы, вокруг — парящие острова демо-компаний с подписями пользователей и выручки за 30 дней" fetchpriority="high">
+          </div>
+          <figcaption>
+            <span class="legend"><i class="dot d-island" aria-hidden="true"></i>Остров&nbsp;— компания</span>
+            <span class="legend"><i class="dot d-building" aria-hidden="true"></i>Здание&nbsp;— продукт</span>
+            <span class="legend"><i class="dot d-portal" aria-hidden="true"></i>Портал&nbsp;— новые пользователи</span>
+            <span class="shot-note">Снимок демо-города</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Как это работает</p>
+          <h2 id="howTitle">Три шага от идеи до живого здания</h2>
+          <p class="sec-lead">Работа идёт в веб-сервисах экосистемы, а город показывает её итог из подключённых источников.</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">01</span>
+            <h3>Создайте остров</h3>
+            <p>Компания получает свой остров с порталом. Остров один и растёт вместе с продуктами — земля под новое здание появляется сама.</p>
+          </li>
+          <li class="step">
+            <span class="step-n">02</span>
+            <h3>Опубликуйте продукт</h3>
+            <p>Каждый опубликованный продукт становится зданием. Пока продукт собирается, на его месте светится голограмма.</p>
+          </li>
+          <li class="step">
+            <span class="step-n">03</span>
+            <h3>Подключите источник</h3>
+            <p>Свой Stripe, ключ источника или страница продукта на Antropolis. Новые пользователи выходят из портала, а выручка появляется на табличке здания.</p>
+          </li>
+        </ol>
+        <p class="band-cta"><a class="btn primary" href="/create" data-city-path="/create" data-cta="create" data-place="how">Создать свой остров</a></p>
+      </div>
+    </section>
+
+    <section class="split" aria-labelledby="islandTitle">
+      <div class="wrap split-row">
+        <div class="split-text">
+          <p class="kicker">Остров компании</p>
+          <h2 id="islandTitle">Каждый продукт&nbsp;— здание, каждый пользователь&nbsp;— житель</h2>
+          <ul class="checks">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>У здания — табличка с пользователями и выручкой продукта.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Чем больше пользователей, тем больше людей гуляет у здания.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Карточка острова: команда, продукты, итоги — в один клик.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Прямая ссылка на остров и продукт — чтобы делиться результатом.</span></li>
+          </ul>
+        </div>
+        <figure class="shot split-shot">
+          <img src="assets/img/island.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Остров демо-компании вблизи: башня и офис продуктов с табличками пользователей и выручки, дорожки, клумбы, голубой портал и жители">
+          <figcaption class="shot-cap"><span class="shot-note">Снимок демо-города</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="roles" aria-labelledby="rolesTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Для кого</p>
+          <h2 id="rolesTitle">Найдите своё место в городе</h2>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <h3>Гость</h3>
+            <p>Гуляйте по городу без аккаунта: находите компании поиском, открывайте карточки продуктов и переходите в сами продукты.</p>
+          </article>
+          <article class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2.5 4.5 6 4.5 10l-2 3h-5l-2-3C7.5 9 9 5.5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9.5 16l-1.5 4 2.5-1.5M14.5 16l1.5 4-2.5-1.5"/></svg>
+            <h3>Основатель</h3>
+            <p>Остров, продукт-здание и путь от идеи до первых клиентов вместе со Студией новых бизнесов.</p>
+          </article>
+          <article class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M11.5 16c.9-1 2.5-1.5 5-1.5 2.5 0 4.7 1.5 5.5 4.5"/></svg>
+            <h3>Команда острова</h3>
+            <p>Роль выбирается один раз, задания идут главами программы Neuronium — одним игроком за всех или втроём.</p>
+            <ul class="roles" aria-label="Роли команды">
+              <li><i class="role-dot r-ceo" aria-hidden="true"></i>Хаслер <span>CEO</span></li>
+              <li><i class="role-dot r-caio" aria-hidden="true"></i>Хипстер <span>CAIO</span></li>
+              <li><i class="role-dot r-cto" aria-hidden="true"></i>Хакер <span>CTO</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/></svg>
+            <h3>Учащиеся и исследователи</h3>
+            <p>Academy и Laboratory: подтверждённые результаты дают опыт и репутацию по своим направлениям — без компании и выручки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="trust" aria-labelledby="trustTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Честные цифры</p>
+          <h2 id="trustTitle">Город показывает только то, что пришло из&nbsp;источников</h2>
+          <p class="sec-lead">Шесть правил, которые держит сервер, а не оформление.</p>
+        </header>
+        <ul class="rules">
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/></svg>
+            <h3>Только подключённые источники</h3>
+            <p>Показатели меняет только событие источника — с подписью Stripe или ключом продукта. Выручку из Stripe город отмечает «✓», по ключу — «по данным продукта».</p>
+          </li>
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/></svg>
+            <h3>Нет данных&nbsp;— не ноль</h3>
+            <p>Если источник не подключён, город так и пишет: «нет данных». Ноль — только подтверждённый.</p>
+          </li>
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M8 10h3.5M8 14h8"/></svg>
+            <h3>Демо помечено</h3>
+            <p>Демо-острова подписаны «Демо», и их цифры никогда не складываются с настоящими.</p>
+          </li>
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12-4.9L19 9M19 4.5V9h-4.5"/><path d="M19 12a7 7 0 0 1-12 4.9L5 15M5 19.5V15h4.5"/></svg>
+            <h3>Повтор не удваивает</h3>
+            <p>Каждое событие учитывается ровно один раз — повторная доставка ничего не прибавляет.</p>
+          </li>
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <h3>Открыто для всех</h3>
+            <p>Пользователи и выручка продуктов публичны — точными числами, без диапазонов и скрытия.</p>
+          </li>
+          <li class="rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>
+            <h3>Без игровой валюты</h3>
+            <p>В сцене города нет платежей, кошелька и внутренней валюты. Опыт не превращается в деньги.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">Хаб Andre AI Technologies</p>
+          <h2 id="servicesTitle">Сервисы экосистемы&nbsp;— в&nbsp;центре города</h2>
+          <p class="sec-lead">Статус каждого сервиса честный: работает, ещё не подключён или появится позже.</p>
+        </header>
+        <ul class="svc-list live" id="svcList" aria-live="polite"><li class="svc-empty">Загружаю сервисы хаба…</li></ul>
+        <noscript><p class="sec-lead">Статусы сервисов видны в самом городе — откройте его.</p></noscript>
+      </div>
+    </section>
+
+    <section class="split phone-split" aria-labelledby="phoneTitle">
+      <div class="wrap split-row">
+        <figure class="phone-fig">
+          <div class="phone"><img src="assets/img/phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Antropolis на телефоне: остров компании и строка итогов города сверху"></div>
+          <figcaption class="shot-cap"><span class="shot-note">Снимок демо-города</span></figcaption>
+        </figure>
+        <div class="split-text">
+          <p class="kicker">Где угодно</p>
+          <h2 id="phoneTitle">Телефон и компьютер&nbsp;— равноправно</h2>
+          <ul class="checks">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Касания и жесты, карточки — нижним листом.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Всё, что есть на карте, доступно и списком — без точных попаданий по зданиям.</span></li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg><span>Движение и звук отключаются — данные остаются на месте.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap narrow">
+        <header class="sec-head">
+          <p class="kicker">Вопросы</p>
+          <h2 id="faqTitle">Коротко о главном</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Это игра или сервис?</summary>
+            <p>И то и другое. Город — живая карта реальной работы, а сама работа идёт в веб-сервисах экосистемы. Задания кампании ведут команду от идеи до первых клиентов.</p>
+          </details>
+          <details>
+            <summary>Откуда берутся пользователи и выручка?</summary>
+            <p>Из источников, которые подключает компания: свой Stripe, ключ источника для событий продукта или страница продукта на Antropolis с регистрацией. Выручку из Stripe город отмечает «✓», переданную по ключу — «по данным продукта». Без источника город пишет «нет данных».</p>
+          </details>
+          <details>
+            <summary>Город берёт деньги?</summary>
+            <p>Нет. В городе нет кошелька, игровой валюты и платежей. Выручка на табличках — деньги продуктов в их собственных источниках. Поддержать социальный проект можно отдельно — на странице «Добрые дела», а не в сцене города.</p>
+          </details>
+          <details>
+            <summary>Можно просто строить?</summary>
+            <p>Да. «Новая игра» в главном меню города — пустой мир, который вы наполняете сами: ставите острова в небо, а на них — постройки по описанию. Мир хранится на сервере, им можно поделиться ссылкой.</p>
+          </details>
+          <details>
+            <summary>Нужен ли аккаунт, чтобы смотреть?</summary>
+            <p>Нет. Острова, здания и показатели открыты всем. Аватар нужен, чтобы создать свой остров или вступить в команду.</p>
+          </details>
+          <details>
+            <summary>Где искать специалистов и работу?</summary>
+            <p>Весь найм — в HR-департаменте AI-First Human Intelligence Platform. Город ведёт туда ссылкой и не проводит найм сам.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="finalTitle">
+      <div class="wrap final-box">
+        <h2 id="finalTitle">Город уже открыт</h2>
+        <p>Загляните на острова компаний — или поставьте свой.</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="/" data-city-path="/" data-cta="city" data-place="final">Открыть город<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg></a>
+          <a class="btn lg" href="/create" data-city-path="/create" data-cta="create" data-place="final">Создать свой остров</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-row">
+      <a class="logo" href="/" data-city-path="/" data-cta="city" data-place="footer">
+        <img src="assets/logo.svg" width="28" height="28" alt="">
+        <span>Antropolis</span>
+      </a>
+      <nav aria-label="Город">
+        <ul class="foot-links">
+          <li><a href="/" data-city-path="/" data-cta="city" data-place="footer">Город</a></li>
+          <li><a href="/leaderboard" data-city-path="/leaderboard" data-cta="leaderboard" data-place="footer">Лидерборд</a></li>
+          <li><a href="/feed" data-city-path="/feed" data-cta="feed" data-place="footer">Лента</a></li>
+          <li><a href="/svc/genesys/" data-city-path="/svc/genesys/" data-cta="genesys" data-place="footer">Студия новых бизнесов</a></li>
+          <li><a href="/good/" data-city-path="/good/" data-cta="good" data-place="footer">Добрые дела</a></li>
+        </ul>
+      </nav>
+      <p class="foot-note">Antropolis · AI For Human Good. Открытый город компаний, продуктов и людей — без игровой валюты и платежей в городе.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>
