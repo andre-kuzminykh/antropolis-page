@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-screen="landing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antropolis — город, где у каждой компании свой остров</title>
+  <meta name="description" content="Открытый город в браузере: компании — парящие острова, продукты — здания, а люди на улицах — пользователи этих продуктов.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8CC6FF">
+  <meta name="antropolis-city" content="">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="preload" as="image" href="img/hub.webp" type="image/webp" fetchpriority="high">
+  <script type="module" src="concept.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sources">К содержанию</a>
+  <svg class="sr" aria-hidden="true"><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 19c.5-3.4 3-5.4 6.4-5.4s5.9 2 6.4 5.4M15.5 4.9a3.4 3.4 0 0 1 0 6.2M18 14.2c1.9.8 3.1 2.5 3.4 4.8"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol></svg>
+
+  <main>
+    <!-- Полёт: одна сцена на весь экран -->
+    <div class="city" id="top">
+      <div class="stage">
+        <div class="scene" role="img" aria-label="Город Antropolis: в центре остров хаба, вокруг в небе парят острова демо-компаний со зданиями продуктов">
+          <img class="sky" src="img/sky.webp" width="1672" height="941" alt="">
+          <i class="probe"></i>
+          <img class="sp s-far1" src="img/far1.webp" width="300" height="337" alt="">
+          <img class="sp s-far3" src="img/far3.webp" width="420" height="133" alt="">
+          <img class="sp s-far2" src="img/far2.webp" width="200" height="596" alt="">
+          <img class="sp cloud s-c1" src="img/cloud2.webp" width="768" height="179" alt="">
+          <img class="sp cloud s-c2" src="img/cloud1.webp" width="768" height="441" alt="">
+          <img class="sp isle soon s-bakery" src="img/bakery.webp" width="620" height="549" alt="">
+          <img class="sp isle late s-pixel" src="img/pixel.webp" width="620" height="541" alt="">
+          <img class="sp cloud s-c3" src="img/cloud3.webp" width="768" height="575" alt="">
+          <img class="sp isle soon s-nova" src="img/nova.webp" width="620" height="576" alt="">
+          <div class="sp isle s-orbit">
+            <img src="img/orbit.webp" width="1720" height="1609" alt="">
+            <span class="portal"><img src="img/swirl.svg" width="200" height="200" alt=""></span>
+            <div class="folk"></div>
+          </div>
+          <img class="sp cloud s-c8" src="img/cloud1.webp" width="768" height="441" alt="">
+          <img class="sp cloud s-c4" src="img/cloud1.webp" width="768" height="441" alt="">
+          <div class="sp isle s-hub">
+            <img src="img/hub.webp" width="1800" height="1127" fetchpriority="high" alt="">
+            <span class="portal"><img src="img/swirl.svg" width="200" height="200" alt=""></span>
+            <div class="folk"></div>
+          </div>
+          <img class="sp isle s-verde" src="img/verde.webp" width="620" height="368" alt="">
+          <img class="sp cloud s-c5" src="img/cloud2.webp" width="768" height="179" alt="">
+          <img class="sp isle s-aurora" src="img/aurora.webp" width="620" height="399" alt="">
+          <img class="sp cloud s-c6" src="img/cloud3.webp" width="768" height="575" alt="">
+          <img class="sp cloud s-c7" src="img/cloud1.webp" width="768" height="441" alt="">
+          <p class="plate" data-x=".36" data-y="-.012"><b>Orbit Pay</b><span class="demo">Демо</span><span class="n"><svg aria-hidden="true"><use href="#i-people"/></svg>7&#8239;400&ensp;·&ensp;21&#8239;644&nbsp;$</span></p>
+          <p class="plate" data-x=".694" data-y=".29"><b>Tax Buddy</b><span class="demo">Демо</span><span class="n"><svg aria-hidden="true"><use href="#i-people"/></svg>3&#8239;100&ensp;·&ensp;5&#8239;444&nbsp;$</span></p>
+        </div>
+
+        <header class="head">
+          <a class="logo" href="#top" aria-label="Antropolis — в начало страницы"><img src="../assets/logo.svg" width="32" height="32" alt=""><span>Antropolis</span></a>
+          <nav aria-label="Разделы"><a href="/good/" data-city-path="/good/" data-cta="good" data-place="header">Добрые дела</a><a href="#faq">Вопросы</a></nav>
+          <a class="btn primary go" href="/" data-city-path="/" data-cta="city" data-place="header">Открыть город</a>
+        </header>
+
+        <div class="cap hero">
+          <div>
+            <h1>Город, где у&nbsp;каждой компании свой остров</h1>
+            <p>Здания на&nbsp;нём&nbsp;— её продукты. Люди на&nbsp;улицах&nbsp;— их пользователи.</p>
+          </div>
+          <div class="acts">
+            <a class="btn primary lg" href="/" data-city-path="/" data-cta="city" data-place="hero">Открыть город</a>
+            <a class="btn lg" href="/create" data-city-path="/create" data-cta="create" data-place="hero">Создать свой остров</a>
+          </div>
+          <a class="dive" href="#building">Подлететь ближе<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 11L10 15.5 14.5 11"/></svg></a>
+        </div>
+
+        <section class="cap c1" id="building" aria-labelledby="h-building">
+          <h2 id="h-building">Здание&nbsp;— это продукт, в&nbsp;который можно войти</h2>
+          <p>На&nbsp;табличке&nbsp;— пользователи и&nbsp;выручка за&nbsp;30&nbsp;дней.</p>
+          <img class="still" src="img/orbit.webp" width="1720" height="1609" loading="lazy" alt="Остров демо-компании: башня и офис её продуктов, дорожки и голубой портал">
+        </section>
+
+        <section class="cap c2" id="portal" aria-labelledby="h-portal">
+          <h2 id="h-portal">Каждый новый пользователь выходит из&nbsp;портала</h2>
+          <p>Чем больше людей у&nbsp;продукта, тем оживлённее улицы вокруг него.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Облако: белая часть -->
+    <div class="calm">
+      <div class="bank"></div>
+
+      <section class="wrap row" id="sources" aria-labelledby="h-sources">
+        <div>
+          <h2 id="h-sources">Город показывает только то, что пришло из&nbsp;источников</h2>
+          <p class="sub">Пользователи и&nbsp;выручка открыты всем, точными&nbsp;числами.</p>
+          <p class="sub now" id="cityNow" hidden></p>
+        </div>
+        <dl class="marks">
+          <div><dt class="ok">✓ Подтверждено Stripe</dt><dd>Деньги пришли через Stripe компании.</dd></div>
+          <div><dt>по данным продукта</dt><dd>Число прислал сам продукт по&nbsp;своему ключу.</dd></div>
+          <div><dt class="none">нет данных</dt><dd>Источник не&nbsp;подключён. Это не&nbsp;ноль.</dd></div>
+          <div><dt><span class="demo">Демо</span></dt><dd>Остров для примера. Его цифры не&nbsp;складываются с&nbsp;настоящими.</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrap" id="start" aria-labelledby="h-start">
+        <h2 id="h-start" class="sr">С чего начать</h2>
+        <ul class="doors">
+          <li><a href="/create" data-city-path="/create" data-cta="create" data-place="roles"><b>Поставить свой остров</b><span>Основателю. Каждый опубликованный продукт станет зданием.</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="/good/" data-city-path="/good/" data-cta="good" data-place="roles"><b>Поддержать доброе дело</b><span>Меценату. Остров получает деньги частями, когда поддержавшие голосуют «за».</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="/" data-city-path="/" data-city-query="new=1" data-cta="city" data-place="roles"><b>Построить свой мир</b><span>Тому, кто любит строить. Пустое небо, свои острова и постройки по описанию.</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="/" data-city-path="/" data-cta="city" data-place="roles"><b>Просто погулять</b><span>Гостю. Острова, здания и показатели открыты без регистрации.</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li>
+        </ul>
+      </section>
+
+      <section class="wrap row" id="faq" aria-labelledby="h-faq">
+        <h2 id="h-faq">Вопросы</h2>
+        <div class="faq">
+          <details><summary>Это игра или сервис?</summary><p>И то и другое. Город&nbsp;— живая карта реальной работы, а сама работа идёт в веб-сервисах экосистемы. Задания кампании ведут команду от идеи до первых клиентов.</p></details>
+          <details><summary>Город берёт деньги?</summary><p>Нет. В городе нет кошелька, игровой валюты и платежей. Выручка на табличках&nbsp;— деньги продуктов в их собственных источниках. Поддержать социальный проект можно отдельно, на странице «Добрые дела».</p></details>
+          <details><summary>Нужен ли аккаунт, чтобы смотреть?</summary><p>Нет. Острова, здания и показатели открыты всем. Аватар нужен, чтобы создать свой остров или вступить в команду.</p></details>
+          <details><summary>Где искать специалистов и работу?</summary><p>Весь найм&nbsp;— в HR-департаменте AI-First Human Intelligence Platform. Город ведёт туда ссылкой и не проводит найм сам.</p></details>
+        </div>
+      </section>
+      <div class="under"></div>
+    </div>
+
+    <!-- Ночь -->
+    <section class="night" aria-labelledby="h-night">
+      <img class="nsky" src="img/night.webp" width="1920" height="1200" loading="lazy" alt="">
+      <div class="dusk" aria-hidden="true">
+        <img src="img/ncloud1.webp" width="560" height="322" loading="lazy" alt=""><img src="img/ncloud3.webp" width="560" height="419" loading="lazy" alt=""><img src="img/ncloud2.webp" width="560" height="131" loading="lazy" alt="">
+      </div>
+      <div class="wrap nrow">
+        <div class="ntext">
+          <h2 id="h-night">Следующий остров&nbsp;— ваш</h2>
+          <p>Пока продукт собирается, на&nbsp;его месте светится голограмма. Опубликуете&nbsp;— станет зданием.</p>
+          <div class="acts">
+            <a class="btn primary lg" href="/create" data-city-path="/create" data-cta="create" data-place="final">Создать свой остров</a>
+            <a class="btn lg dark" href="/" data-city-path="/" data-cta="city" data-place="final">Открыть город</a>
+          </div>
+        </div>
+        <div class="fin" role="img" aria-label="Ночной остров: на участке светится голограмма башни и превращается в готовое здание с огнями">
+          <img src="img/fin.webp" width="1180" height="1308" loading="lazy" alt="">
+          <img class="lay built" src="img/fin-built.webp" width="340" height="790" loading="lazy" alt="">
+          <img class="lay holo" src="img/fin-holo.webp" width="340" height="790" loading="lazy" alt="">
+          <span class="portal"><img src="img/swirl.svg" width="200" height="200" loading="lazy" alt=""></span>
+        </div>
+      </div>
+      <footer class="wrap foot">
+        <p>Antropolis · AI For Human Good</p>
+        <nav aria-label="Город">
+          <a href="/leaderboard" data-city-path="/leaderboard" data-cta="leaderboard" data-place="footer">Лидерборд</a>
+          <a href="/feed" data-city-path="/feed" data-cta="feed" data-place="footer">Лента</a>
+          <a href="/svc/genesys/" data-city-path="/svc/genesys/" data-cta="genesys" data-place="footer">Студия новых бизнесов</a>
+          <a href="/good/" data-city-path="/good/" data-cta="good" data-place="footer">Добрые дела</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
