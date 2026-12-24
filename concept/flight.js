@@ -8,9 +8,9 @@ const ramp = (v, a, b) => clamp((v - a) / (b - a));
 const smooth = (k) => k * k * k * (k * (k * 6 - 15) + 10);
 
 // Дорожки: доли ширины и высоты вырезки острова
-const TOWER = [[0.7798, 0.664], [0.7, 0.664], [0.615, 0.655], [0.535, 0.612], [0.43, 0.6], [0.312, 0.549], [0.325, 0.512], [0.337, 0.49]];
-const OFFICE = [[0.7798, 0.664], [0.7, 0.664], [0.615, 0.655], [0.565, 0.628], [0.64, 0.602], [0.665, 0.562]];
-const PLAZA = [[[0.425, 0.552], [0.5, 0.574], [0.575, 0.548]], [[0.37, 0.622], [0.43, 0.652], [0.478, 0.7]], [[0.59, 0.51], [0.552, 0.49]], [[0.68, 0.7], [0.62, 0.735]]];
+const ROAD = [[0.117, 0.581], [0.19, 0.624], [0.257, 0.652], [0.36, 0.64]];
+const TOWER = [...ROAD, [0.425, 0.608], [0.312, 0.549], [0.325, 0.512], [0.337, 0.49]], OFFICE = [...ROAD, [0.46, 0.624], [0.64, 0.601], [0.665, 0.562]];
+const PLAZA = [[[0.425, 0.552], [0.5, 0.574], [0.575, 0.548]], [[0.47, 0.655], [0.53, 0.645]], [[0.59, 0.51], [0.552, 0.49]], [[0.68, 0.7], [0.58, 0.72]]];
 const HUB = [
   [[0.721, 0.735], [0.741, 0.677], [0.761, 0.625], [0.707, 0.586], [0.652, 0.548], [0.579, 0.561], [0.506, 0.575], [0.487, 0.627]],
   [[0.672, 0.496], [0.598, 0.51], [0.525, 0.523], [0.452, 0.537], [0.379, 0.55], [0.307, 0.565], [0.234, 0.579]],
@@ -26,7 +26,6 @@ export function createFlight(root) {
   // Размеры сцены. Высота — svh: адресная строка телефона не дёргает кадр
   function measure() {
     document.documentElement.classList.add('fly');
-    stage.style.setProperty('--go', root.querySelector('.go').offsetWidth + 8 + 'px');   // меню прижато вправо, пока кнопки в шапке нет
     const p = probe.getBoundingClientRect(), box = stage.getBoundingClientRect();
     const W = stage.clientWidth, H = hero.offsetHeight ? Math.min(hero.offsetHeight, innerHeight * 1.2) : innerHeight;
     L = { W, H, ox: p.left - box.left, oy: p.top - box.top, U: p.width / 10, wide: W / H > 1.1 };
@@ -41,13 +40,13 @@ export function createFlight(root) {
     for (const t of plates) t.size = [t.offsetWidth, t.offsetHeight];
     // Два кадра у острова: весь остров, затем портал крупно. Стоя — под текстом, с местом для таблички
     const a = target.a, tag = plates[1].size[1] + 26, under = (cap) => { const t = cap.querySelector('p'); return t.offsetTop + t.offsetHeight + tag; };
-    const gut = parseFloat(getComputedStyle(hero).paddingLeft), top = under(c1), wide = L.wide, low = H < 540;
-    const w1 = wide ? Math.min(W * 0.6, H * 0.9, (H * 1.12 - (low ? 88 : 220)) / a) : Math.min(W * 1.04, (H * 1.05 - top) / a), w2 = w1 * (wide ? 1.55 : 1.72);
-    const at = wide ? [Math.min(W * 0.42, gut - 10 + 0.35 * w2), H * (low ? 0.7 : 0.62)] : [Math.min(W * 0.55, 0.35 * w2 + 4), Math.max(H * 0.66, under(c2) + 0.293 * w2 * a)];   // башня у портала уходит за край и не спорит с логотипом
+    const top = under(c1), wide = L.wide, low = H < 540;
+    const w1 = wide ? Math.min(W * 0.6, H * 0.9, (H * 1.12 - (low ? 88 : 220)) / a) : Math.min(W * 1.04, (H * 1.05 - top) / a), w2 = w1 * (wide ? 1.8 : 2.2);
+    const at = wide ? [c2.offsetWidth + 0.13 * w2, H * (low ? 0.7 : 0.6)] : [W * 0.45, Math.max(H * 0.66, under(c2) + 0.15 * w2 * a)];   // портал — сразу за текстом, башня уходит за верх и край
     L.keys = [
       { x: L.ox + target.x * F / target.z * L.U, y: L.oy + target.y * F / target.z * L.U, s: target.w0 },
-      { x: W * (wide ? low ? 0.65 : 0.675 : 0.5), y: wide ? H * 0.56 : top + Math.max(w1 * a, H - top) / 2, s: w1 },
-      { x: at[0] + (0.5 - 0.7798) * w2, y: at[1] + (0.5 - 0.5827) * w2 * a, s: w2 },
+      { x: W * (wide ? low ? 0.65 : 0.675 : 0.5), y: wide ? H * (low ? 0.62 : 0.56) : top + Math.max(w1 * a, H - top) / 2, s: w1 },
+      { x: at[0] + (0.5 - 0.1171) * w2, y: at[1] + (0.5 - 0.4878) * w2 * a, s: w2 },
     ];
     for (const s of sprites) { s.lw = s === target ? w2 : s.w0 * (s === hub ? 1.5 : s.z > 40 ? 1.1 : 1.7); s.el.style.width = s.lw + 'px'; }
     read(); shown = goal; crowd.layout();
@@ -82,7 +81,7 @@ export function createFlight(root) {
         show = x < L.W + 20 && x + w > -20 && y < L.H * 1.25 && y + h > -80;
         if (show) {
           s.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(w / s.lw).toFixed(5)})`;
-          const o = (s.op * ramp(d, 0.8, s.cloud ? 3.2 : 2) * (s.late ? ramp(shown, 0.05, 0.16) : s.soon ? 1 - ramp(shown, 0.22, 0.32) : 1)).toFixed(3);
+          const o = (s.op * (s.cloud ? ramp(d, 0.8, 3.2) : ramp(d, 1.2, 1.9)) * (s.late ? ramp(shown, 0.05, 0.16) : s.soon ? 1 - ramp(shown, 0.22, 0.32) : 1)).toFixed(3);
           if (s.o !== o) { s.el.style.opacity = o; s.o = o; }
         }
         if (s === target) for (const p of plates) {
@@ -95,8 +94,7 @@ export function createFlight(root) {
     text(hero, 1 - ramp(shown, 0.025, 0.12), -1);
     text(c1, shown < HOLD1 ? ramp(shown, STOP1 - 0.09, STOP1 - 0.02) : 1 - ramp(shown, HOLD1 + 0.01, HOLD1 + 0.07), shown < HOLD1 ? 1 : -1);
     text(c2, ramp(shown, STOP2 - 0.07, STOP2), 1);
-    plates[0].style.opacity = ramp(shown, STOP1 - 0.06, STOP1) * (1 - ramp(shown, HOLD1, HOLD1 + 0.06));
-    plates[1].style.opacity = ramp(shown, STOP1 - 0.06, STOP1);
+    for (const p of plates) p.style.opacity = ramp(shown, STOP1 - 0.06, STOP1) * (1 - ramp(shown, HOLD1, HOLD1 + 0.06));
     stage.classList.toggle('away', shown > 0.1);
   }
   function text(el, o, dir) {

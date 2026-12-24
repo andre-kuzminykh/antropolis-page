@@ -46,6 +46,8 @@ h2 { font-size: clamp(30px, 3.3vw, 56px); line-height: 1.07; }
 .s-c3 { --x: -13; --y: 2; --z: 15; --w: 19; opacity: .9; }
 .s-nova { --x: -12.4; --y: -13.6; --z: 18; --w: 9.25; }
 .s-orbit { --x: 13.4; --y: -11.4; --z: 16; --w: 8.745; }
+.s-ship { --x: 5.7; --y: -11.6; --z: 13; --w: 2.2; }
+.s-ball { --x: 9.8; --y: -13.4; --z: 14.5; --w: 1.04; }
 .s-c8 { --x: 5.4; --y: -6; --z: 11.6; --w: 8; }
 .s-c4 { --x: 13; --y: 5.5; --z: 12; --w: 17; }
 .s-hub { --x: 0; --y: 0; --z: 10; --w: 25.6; }
@@ -59,8 +61,8 @@ h2 { font-size: clamp(30px, 3.3vw, 56px); line-height: 1.07; }
 .portal { position: absolute; left: var(--px); top: var(--py); width: calc(var(--pr) * 1.84); aspect-ratio: .92; transform: translate(-50%, -50%); }
 .portal img { width: 100%; height: 100%; }
 .s-hub { --px: 78.71%; --py: 68.28%; --pr: 2.93%; }
-.s-orbit { --px: 77.98%; --py: 58.27%; --pr: 8.58%; }
-.fin { --px: 18.39%; --py: 48.78%; --pr: 10.12%; }
+.s-orbit { --px: 11.71%; --py: 48.78%; --pr: 8.58%; }
+.fin { --px: 18.39%; --py: 48.81%; --pr: 10.12%; }
 
 .plate { position: absolute; left: 0; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .5em; width: max-content; padding: .46em .95em; border-radius: var(--pill); background: var(--surface); color: var(--heading);
   font-size: 15px; font-weight: 600; line-height: 1.45; font-variant-numeric: tabular-nums; opacity: 0; will-change: transform; }
@@ -104,12 +106,10 @@ html:not(.fly) .bank, .fly .still { display: none; }
 .fly .cap { position: absolute; inset: 0 auto auto 0; }
 .fly .hero { height: 100svh; }
 .fly .c1, .fly .c2 { display: flex; flex-direction: column; justify-content: center; height: 100svh; padding-block: 72px 0; background: none; }
-.fly .c1 { max-width: calc(var(--gut) + 33vw); padding-right: 0; }
-.fly .c2 { left: auto; right: 0; max-width: calc(var(--gut) + 31vw); padding-left: 0; }
-.fly .go { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, background-color .2s; }
-.fly .head nav { transform: translateX(var(--go)); transition: transform .45s var(--ease); }
+.fly .c1, .fly .c2 { max-width: calc(var(--gut) + 33vw); padding-right: 0; }
+.fly .go { position: absolute; right: var(--gut); }   /* в полёте на месте ссылок — кнопка: под ними проходит башня */
+.fly .go, .fly .away nav { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, background-color .2s; }
 .fly .away .go { opacity: 1; visibility: visible; }
-.fly .away nav { transform: none; }
 .fly .calm { margin-top: -100vh; margin-top: -100lvh; }
 .fly .portal img, .fin .portal img { animation: spin 4.4s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
@@ -180,10 +180,10 @@ html:not(.fly) .bank, .fly .still { display: none; }
   .s-bakery, .s-far3 { display: none; }
   .s-nova { --x: -13; --y: -10; } .s-orbit { --x: 11.4; --y: -9.6; } .s-pixel { --x: 24; --y: -4; }
   .s-verde { --x: -7.4; --y: 11.4; --z: 8.6; } .s-aurora { --x: 8.4; --y: 10.6; } .s-c5 { --x: 0; --y: 10.8; } .s-c6 { --x: -8.6; --y: 9.2; } .s-c7 { --x: 6.4; --y: 8.8; }
-  .s-far1 { --x: -52; --y: -35; } .s-far2 { --x: 62; --y: 20; } .s-c1 { --x: -60; --y: 24; } .s-c8 { --x: 7; }
+  .s-far1 { --x: -52; --y: -35; } .s-far2 { --x: 62; --y: 20; } .s-c1 { --x: -60; --y: 24; } .s-c8 { --x: 7; } .s-ball { --x: 13.5; --y: -12.4; } .s-ship { --x: 8.4; --y: -6; }
   .head nav, .dive { display: none; }
   .hero { justify-content: space-between; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
-  .cap p { margin-top: 12px; }
+  .cap p { margin-top: 12px; } .c2 h2 { max-width: 13.5em; } .c2 p { max-width: 17em; }
   .acts { gap: 10px; margin-top: 22px; }
   .hero .acts { width: 100%; margin-top: 0; }
   .btn.lg { min-height: 50px; padding: 0 20px; font-size: 16px; }
@@ -199,6 +199,7 @@ html:not(.fly) .bank, .fly .still { display: none; }
 @media (max-width: 374px) { :root { --low: 140px; } .cap p { font-size: 16px; } .fly .hero .btn { font-size: 16px; } }
 @media (max-width: 349px) { .logo span { display: none; } }
 @media (max-width: 720px) {
+  .s-ball { --y: -13.5; }
   .marks div { grid-template-columns: minmax(0, 1fr); } .faq p { padding-right: 0; }
   .bank, .under { height: 44vw; background-size: 62vw; } .under { top: calc(100% - 25vw); } .dusk img { width: 62vw; } .dusk img:nth-child(3) { width: 50vw; }
 }
