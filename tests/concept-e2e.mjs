@@ -1,4 +1,4 @@
-// [FE][e2e] Концепт лендинга (concept/) в настоящем Chromium. Запуск: npm run e2e:concept — около 10 секунд.
+// [FE][e2e] Концепт лендинга (concept/) в настоящем Chromium. Запуск: npm run e2e:concept — около 15 секунд.
 // Сам поднимает tools/serve.mjs с демо-городом. Полёт идёт один (без видеокарты соседние страницы его тормозят), остальное — одновременно.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -79,6 +79,26 @@ const checks = {
       await pg.waitForFunction(() => { const r = document.querySelector('.s-hub').getBoundingClientRect(); return innerWidth === 390 && Math.abs(r.left + r.width / 2 - 195) < 4; }, null, { timeout: 5000 });
       assert.deepEqual(pg.errors, []);
     }
+  },
+  async test_concept_nothing_covers_text() {   // шар, дирижабль, таблички и облака не заходят на тексты и кнопки ни на одном размере
+    const sizes = [[320, 664], [390, 664], [667, 375], [720, 900], [768, 1024], [1366, 650], [1440, 900], [2560, 1080]], bad = [];
+    const lane = async () => { for (let s; (s = sizes.shift());) {
+      const [width, height] = s, pg = await open({ viewport: { width, height } });
+      for (const k of [0, 0.48, 0.85]) {
+        await fly(pg, k); await pg.waitForTimeout(900);
+        for (const x of await pg.evaluate(() => {
+          const seen = (e) => { let o = 1; for (; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return false; o *= +c.opacity; } return o > 0.12; };
+          const all = (q) => [...document.querySelectorAll(q)].filter(seen), box = (e) => [e, e.getBoundingClientRect()];
+          const lines = (e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].map((r) => [e, r]); };
+          const things = all('.s-ball, .s-ship, .plate').map(box), words = [...all('.logo, .head nav a, .cap h1, .cap h2, .cap p').flatMap(lines), ...all('.go, .hero .btn, .dive, .plate').map(box)];
+          const hits = things.flatMap(([a, A]) => words.filter(([b, B]) => a !== b && Math.min(A.right, B.right) - Math.max(A.left, B.left) > 1 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 1).map(([b]) => `${a.className} на «${b.textContent.trim()}»`));
+          const sky = document.querySelector('.bank').getBoundingClientRect().top + innerWidth * 0.13;   // верхние 13vw блока облаков пусты
+          return [...hits, ...all('.cap p').filter((p) => p.getBoundingClientRect().bottom > sky).map((p) => `облака на «${p.textContent.trim()}»`)];
+        })) bad.push(`${width}×${height}, ${k}: ${x}`);
+      }
+      await pg.context().close();
+    } };
+    await Promise.all([lane(), lane(), lane()]); assert.deepEqual(bad, []);
   },
   async test_concept_still() {   // «меньше движения» и страница без JavaScript: то же содержание друг под другом
     for (const o of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {

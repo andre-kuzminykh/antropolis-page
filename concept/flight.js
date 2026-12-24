@@ -30,9 +30,9 @@ export function createFlight(root) {
     const W = stage.clientWidth, H = hero.offsetHeight ? Math.min(hero.offsetHeight, innerHeight * 1.2) : innerHeight;
     L = { W, H, ox: p.left - box.left, oy: p.top - box.top, U: p.width / 10, wide: W / H > 1.1 };
     sprites = [...root.querySelectorAll('.sp')].map((el, i) => {
-      const css = getComputedStyle(el), v = (n) => parseFloat(css.getPropertyValue(n)), img = el.tagName === 'IMG' ? el : el.querySelector('img');
+      const css = getComputedStyle(el), v = (n) => parseFloat(css.getPropertyValue(n)), img = el.tagName === 'IMG' ? el : el.querySelector('img'), is = (c) => el.classList.contains(c);
       const s = { el, i, x: v('--x'), y: v('--y'), z: v('--z'), w: v('--w'), a: img.getAttribute('height') / img.getAttribute('width'), op: sprites[i]?.op ?? +css.opacity,
-        cloud: el.classList.contains('cloud'), isle: el.classList.contains('isle'), late: el.classList.contains('late'), soon: el.classList.contains('soon'), ph: i * 1.7 };
+        cloud: is('cloud'), isle: is('isle'), late: is('late'), end: v('--end') || 9, ph: i * 1.7 };
       s.w0 = s.w * F / s.z * L.U;
       return s;
     });
@@ -45,7 +45,7 @@ export function createFlight(root) {
     const at = wide ? [c2.offsetWidth + 0.13 * w2, H * (low ? 0.7 : 0.6)] : [W * 0.45, Math.max(H * 0.66, under(c2) + 0.15 * w2 * a)];   // портал — сразу за текстом, башня уходит за верх и край
     L.keys = [
       { x: L.ox + target.x * F / target.z * L.U, y: L.oy + target.y * F / target.z * L.U, s: target.w0 },
-      { x: W * (wide ? low ? 0.65 : 0.675 : 0.5), y: wide ? H * (low ? 0.62 : 0.56) : top + Math.max(w1 * a, H - top) / 2, s: w1 },
+      { x: W * (wide ? low ? 0.64 : 0.675 : 0.5), y: wide ? H * (low ? 0.62 : 0.56) : top + Math.max(w1 * a, H - top) / 2, s: w1 },
       { x: at[0] + (0.5 - 0.1171) * w2, y: at[1] + (0.5 - 0.4878) * w2 * a, s: w2 },
     ];
     for (const s of sprites) { s.lw = s === target ? w2 : s.w0 * (s === hub ? 1.5 : s.z > 40 ? 1.1 : 1.7); s.el.style.width = s.lw + 'px'; }
@@ -81,7 +81,7 @@ export function createFlight(root) {
         show = x < L.W + 20 && x + w > -20 && y < L.H * 1.25 && y + h > -80;
         if (show) {
           s.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(w / s.lw).toFixed(5)})`;
-          const o = (s.op * (s.cloud ? ramp(d, 0.8, 3.2) : ramp(d, 1.2, 1.9)) * (s.late ? ramp(shown, 0.05, 0.16) : s.soon ? 1 - ramp(shown, 0.22, 0.32) : 1)).toFixed(3);
+          const o = (s.op * ramp(d, 0.8, s.cloud ? 3.2 : 2) * (s.late ? ramp(shown, 0.05, 0.16) : 1 - ramp(shown, s.end, s.end + 0.1))).toFixed(3);
           if (s.o !== o) { s.el.style.opacity = o; s.o = o; }
         }
         if (s === target) for (const p of plates) {

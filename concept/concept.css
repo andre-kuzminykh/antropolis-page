@@ -1,5 +1,5 @@
-/* Концепт лендинга «Город и есть страница»: день, облако, ночь. Картинки — из движка города, цвета и шрифт — из tokens.css,
-   здесь только небо, ночь (палитра NIGHT города) и тёмный текст для меток. Без скрипта и при «меньше движения» всё стоит друг под другом; .fly включает полёт. */
+/* Концепт лендинга: день, облако, ночь. Цвета и шрифт — из tokens.css, здесь только небо, ночь (NIGHT города) и текст меток.
+   Без скрипта и при «меньше движения» всё стоит друг под другом, .fly включает полёт. */
 :root {
   --sky-top: #8CC6FF; --night: #0B173D; --night-text: #DCE7FF; --night-line: rgba(220, 231, 255, .28); --glow: rgba(79, 195, 255, .34); --ok-ink: #13713F; --warn-ink: #8A5200;
   --gut: max(24px, 5.6vw);
@@ -28,9 +28,9 @@ h2 { font-size: clamp(30px, 3.3vw, 56px); line-height: 1.07; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 /* ---------- сцена ----------
-   Точка сцены: --x --y --z и ширина --w в «гексах» города, камера в начале координат. На экране: масштаб 10/z от --u. */
+   Точка сцены: --x --y --z и ширина --w в «гексах» города, камера в начале координат, масштаб 10/z от --u; --end — когда тает. */
 .stage { position: relative; background: var(--sky-top); }
-.scene { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; overflow: hidden; --u: min(2.42vw, 5svh); --ox: 66.5vw; --oy: 55svh; }
+.scene { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; overflow: hidden; --u: min(2.42vw, 5svh); --ox: 66.5vw; --oy: max(55svh, var(--u) * 9.25 + 84px); }
 .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 100%; }
 .probe { position: absolute; left: var(--ox); top: var(--oy); width: calc(var(--u) * 10); height: 0; visibility: hidden; }
 .sp { position: absolute; left: calc(var(--ox) + var(--x) * 10 / var(--z) * var(--u)); top: calc(var(--oy) + var(--y) * 10 / var(--z) * var(--u));
@@ -41,13 +41,13 @@ h2 { font-size: clamp(30px, 3.3vw, 56px); line-height: 1.07; }
 .s-far3 { --x: 60; --y: -66; --z: 60; --w: 34; opacity: .75; }
 .s-c1 { --x: -120; --y: 34; --z: 48; --w: 96; opacity: .8; }
 .s-c2 { --x: 64; --y: -34; --z: 34; --w: 52; opacity: .85; }
-.s-bakery { --x: -29; --y: -28; --z: 27; --w: 7.13; }
+.s-bakery { --x: -29; --y: -28; --z: 27; --w: 7.13; --end: .22; }
 .s-pixel { --x: 25; --y: -3; --z: 21; --w: 7.13; }
 .s-c3 { --x: -13; --y: 2; --z: 15; --w: 19; opacity: .9; }
-.s-nova { --x: -12.4; --y: -13.6; --z: 18; --w: 9.25; }
+.s-nova { --x: -12.4; --y: -13.6; --z: 18; --w: 9.25; --end: .22; }
 .s-orbit { --x: 13.4; --y: -11.4; --z: 16; --w: 8.745; }
-.s-ship { --x: 5.7; --y: -11.6; --z: 13; --w: 2.2; }
-.s-ball { --x: 9.8; --y: -13.4; --z: 14.5; --w: 1.04; }
+.s-ship { --x: 5.7; --y: -11.6; --z: 13; --w: 2.2; --end: .3; }
+.s-ball { --x: 9.8; --y: -13.4; --z: 14.5; --w: 1.04; --end: .6; }
 .s-c8 { --x: 5.4; --y: -6; --z: 11.6; --w: 8; }
 .s-c4 { --x: 13; --y: 5.5; --z: 12; --w: 17; }
 .s-hub { --x: 0; --y: 0; --z: 10; --w: 25.6; }
@@ -180,7 +180,7 @@ html:not(.fly) .bank, .fly .still { display: none; }
   .s-bakery, .s-far3 { display: none; }
   .s-nova { --x: -13; --y: -10; } .s-orbit { --x: 11.4; --y: -9.6; } .s-pixel { --x: 24; --y: -4; }
   .s-verde { --x: -7.4; --y: 11.4; --z: 8.6; } .s-aurora { --x: 8.4; --y: 10.6; } .s-c5 { --x: 0; --y: 10.8; } .s-c6 { --x: -8.6; --y: 9.2; } .s-c7 { --x: 6.4; --y: 8.8; }
-  .s-far1 { --x: -52; --y: -35; } .s-far2 { --x: 62; --y: 20; } .s-c1 { --x: -60; --y: 24; } .s-c8 { --x: 7; } .s-ball { --x: 13.5; --y: -12.4; } .s-ship { --x: 8.4; --y: -6; }
+  .s-far1 { --x: -52; --y: -35; } .s-far2 { --x: 62; --y: 20; } .s-c1 { --x: -60; --y: 24; } .s-c8 { --x: 7; } .s-ball { --x: 13.6; --y: -12; --w: .9; } .s-ship { --x: 8.4; --y: -6; }
   .head nav, .dive { display: none; }
   .hero { justify-content: space-between; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
   .cap p { margin-top: 12px; } .c2 h2 { max-width: 13.5em; } .c2 p { max-width: 17em; }
@@ -197,16 +197,17 @@ html:not(.fly) .bank, .fly .still { display: none; }
   .fin { width: min(92%, 60svh); }
 }
 @media (max-width: 374px) { :root { --low: 140px; } .cap p { font-size: 16px; } .fly .hero .btn { font-size: 16px; } }
-@media (max-width: 349px) { .logo span { display: none; } }
+@media (max-width: 640px) { .s-ball { --y: -13.5; } }
+@media (max-width: 349px) { .logo span, .s-ball { display: none; } }
 @media (max-width: 720px) {
-  .s-ball { --y: -13.5; }
   .marks div { grid-template-columns: minmax(0, 1fr); } .faq p { padding-right: 0; }
   .bank, .under { height: 44vw; background-size: 62vw; } .under { top: calc(100% - 25vw); } .dusk img { width: 62vw; } .dusk img:nth-child(3) { width: 50vw; }
 }
 @media (max-aspect-ratio: 11/10), (max-height: 540px) { .plate { max-width: 11.6em; border-radius: 1.1em; font-size: 13px; } }
 /* телефон лёжа */
 @media (max-height: 540px) and (min-aspect-ratio: 11/10) {
-  h1 { font-size: 30px; } h2, .night h2 { font-size: 26px; } .hero { padding-top: 60px; padding-bottom: 16px; } .hero p { max-width: 17em; } .dive { display: none; } .cap p { margin-top: 10px; font-size: 16px; } .acts { margin-top: 16px; } .btn.lg { min-height: 44px; padding: 0 18px; font-size: 15px; } .head nav { display: none; }
+  .scene { --ox: 70vw; --oy: 55svh; } .s-ball { display: none; } .bank { height: 30vw; background-size: 40vw; }
+  h1 { font-size: 30px; } h2, .night h2 { font-size: 26px; } .hero { padding-top: 60px; padding-bottom: 16px; } .hero p { max-width: 17em; } .dive { display: none; } .cap p { margin-top: 10px; font-size: 16px; } .acts { margin-top: 16px; } .btn.lg, .go { min-height: 44px; padding: 0 16px; font-size: 14px; } .head nav { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
