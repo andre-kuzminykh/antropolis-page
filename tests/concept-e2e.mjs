@@ -20,6 +20,8 @@ async function open({ hash = '', before, ...ctx } = {}) {
   pg.on('request', (r) => pg.sent.push({ url: r.url(), body: r.postData() || '' }));
   if (before) await before(pg);
   await pg.goto(URL_ + hash, { waitUntil: 'networkidle' });
+  // На занятом процессоре «сеть затихла» наступает раньше, чем проснутся скрипты: ждём первое событие страницы
+  for (let i = 0; ctx.javaScriptEnabled !== false && i < 100 && !pg.sent.some((r) => r.url.endsWith('/api/track')); i++) await pg.waitForTimeout(100);
   return pg;
 }
 const PHONE = { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true };

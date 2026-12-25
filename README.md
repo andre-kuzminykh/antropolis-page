@@ -4,6 +4,7 @@
 Цифры города и статусы сервисов хаба подгружаются из публичного API города. Без JavaScript страница тоже читается.
 
 **Продолжаете работу — начните с [`HANDOFF.md`](HANDOFF.md):** состояние, ветки, порядок дел, что ждёт решения владельца.
+Для лендинга готовится фильм: видео делает владелец, набор для генератора описан там же, §10.
 
 Перенесено из `andre-kuzminykh/antropolis`, [antropolis#6](https://github.com/andre-kuzminykh/antropolis/pull/6) (ветка `claude/wonderful-goldberg-4w5ise`, папка `web/landing/`, Б41, US-LOOK9).
 Сообщение владельца дословно: «create landin page as a super professional designer, white + blue buttons etc , -- use another branch»;
